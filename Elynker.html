@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elynker - Digital Solutions Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+            backdrop-filter: blur(10px);
+        }
+        
+        .service-card {
+            transition: all 0.3s ease;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .business-card {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        
+        .business-card:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        
+        .card-back {
+            transform: rotateY(180deg);
+        }
+        
+        .catalog-item {
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .catalog-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .chat-container {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            border: 2px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white/90 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold gradient-text cursor-pointer" onclick="scrollToTop()">Elynker</h1>
+                    </div>
+                    <div class="hidden md:ml-6 md:flex md:space-x-8">
+                        <a href="#services" class="text-gray-700 hover:text-indigo-600 px-3 py-2 text-sm font-medium nav-link">Services</a>
+                        <a href="#business-cards" class="text-gray-700 hover:text-indigo-600 px-3 py-2 text-sm font-medium nav-link">Business Cards</a>
+                        <a href="#catalog" class="text-gray-700 hover:text-indigo-600 px-3 py-2 text-sm font-medium nav-link">Catalog</a>
+                        <a href="#contact" class="text-gray-700 hover:text-indigo-600 px-3 py-2 text-sm font-medium nav-link">Contact</a>
+                    </div>
+                </div>
+                <div class="flex space-x-4">
+                    <button class="btn-primary text-white px-4 py-2 rounded-md text-sm font-medium" onclick="showRegisterModal()">
+                        <a herf="Elynker-Login.html">Get Started</a>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-5xl md:text-6xl font-bold mb-6"> Welcome To Avertising karo </h1>
+                <h1 class="text-5xl md:text-6xl font-bold mb-6"> Welcome To Avertising karo </h1>
+                <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">Websites, SEO, Social Media & AI-Powered Ads — built to grow your revenue, not just your followers.</p>
+                <div class="flex justify-center space-x-4">
+                    <button class="bg-white text-indigo-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition duration-300 btn-primary" onclick="scrollToSection('services')">
+                        Explore Services
+                    </button>
+                    <button class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-indigo-600 transition duration-300 btn-secondary" onclick="https://www.elynker.com/b2b-business">
+                    
+                       <a href="https://www.youtube.com/watch?v=UKuG8tO6xzQ"> Watch demo </a>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Our Digital Solutions</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Comprehensive digital tools to elevate your business presence and engagement</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-gradient-to-br from-blue-50 to-indigo-100 p-6" onclick="selectService('Digital Business Cards')">
+                    <div class="w-16 h-16 bg-indigo-600 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-id-card text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-4 text-center">Digital Business Cards</h3>
+                    <p class="text-gray-600 mb-6 text-center">Create and share professional digital business cards that make lasting impressions.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span>Instant sharing via QR code</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span>Customizable templates</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span>Analytics tracking</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-indigo-600 text-white py-2 px-4 rounded-lg font-semibold hover:bg-indigo-700 transition duration-300" onclick="event.stopPropagation(); selectService('Digital Business Cards')">
+                        Learn More
+                    </button>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card bg-gradient-to-br from-purple-50 to-pink-100 p-6" onclick="selectService('Digital Catalogs')">
+                    <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-book-open text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-4 text-center">Digital Catalogs</h3>
+                    <p class="text-gray-600 mb-6 text-center">Showcase your products with interactive digital catalogs that drive engagement.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span>Rich media integration</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span>E-commerce ready</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span>Mobile optimized</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-purple-600 text-white py-2 px-4 rounded-lg font-semibold hover:bg-purple-700 transition duration-300" onclick="event.stopPropagation(); selectService('Digital Catalogs')">
+                    
+                        <a href="https://www.elynker.com/b2b-detail/1effdca2-e1d3-4818-ab25-f46370093a6a    "> Learn More </a>
+                    </button>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card bg-gradient-to-br from-green-50 to-teal-100 p-6" onclick="selectService('Chat Engagement')">
+                    <div class="w-16 h-16 bg-teal-600 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-comments text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-4 text-center">Chat Engagement</h3>
+                    <p class="text-gray-600 mb-6 text-center">Connect with your audience through seamless chat solutions and real-time support.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span>Live chat integration</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span>Automated responses</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span>Multi-platform support</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-teal-600 text-white py-2 px-4 rounded-lg font-semibold hover:bg-teal-700 transition duration-300" onclick="event.stopPropagation(); selectService('Chat Engagement')">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Digital Business Cards Section -->
+    <section id="business-cards" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-purple-600 mb-4">Digital Business Cards</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Create professional digital cards that stand out and get remembered</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="business-card mb-8" onclick="flipCard()">
+                        <div class="card-inner">
+                            <div class="card-front bg-gradient-to-r from-blue-500 to-purple-600 text-white p-6 rounded-xl shadow-xl">
+                                <div class="text-center">
+                                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/63fc5bc8-1af0-4c39-a424-03e402441e4e.png" alt="Professional headshot of business person with blue background" class="w-24 h-24 rounded-full mx-auto mb-4 border-4 border-white/30">
+                                    <h3 class="text-xl font-bold">Sarah Johnson</h3>
+                                    <p class="text-blue-100">Marketing Director</p>
+                                    <p class="text-sm mt-2">Elynker Solutions</p>
+                                </div>
+                            </div>
+                            <div class="card-back bg-white p-6 rounded-xl shadow-xl">
+                                <div class="text-center">
+                                    <h4 class="text-lg font-semibold mb-4">Contact Information</h4>
+                                    <p class="text-sm mb-2">
+                                        <i class="fas fa-phone text-purple-600 mr-2"></i>
+                                        +1 (555) 123-4567
+                                    </p>
+                                    <p class="text-sm mb-2">
+                                        <i class="fas fa-envelope text-purple-600 mr-2"></i>
+                                        sarah@elynker.com
+                                    </p>
+                                    <p class="text-sm">
+                                        <i class="fas fa-globe text-purple-600 mr-2"></i>
+                                        www.elynker.com
+                                    </p>
+                                    <div class="mt-4">
+                                        <button class="bg-purple-600 text-white px-4 py-2 rounded text-sm mr-2" onclick="event.stopPropagation(); callNumber('+15551234567')">
+                                            <i class="fas fa-phone mr-1"></i>Call
+                                        </button>
+                                        <button class="bg-green-600 text-white px-4 py-2 rounded text-sm" onclick="event.stopPropagation(); emailContact('sarah@elynker.com')">
+                                            <i class="fas fa-envelope mr-1"></i>Email
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-center text-sm text-gray-600">Click to flip the card</p>
+                    <div class="text-center mt-4">
+                        <button class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition duration-300" onclick="shareBusinessCard()">
+                            <i class="fas fa-share-alt mr-2"></i>Share Card
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6">Create Your Digital Card</h3>
+                    <form class="space-y-6" onsubmit="event.preventDefault(); generateDigitalCard()">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                            <input type="text" id="cardName" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="Enter your name" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Title & Company</label>
+                            <input type="text" id="cardTitle" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="e.g., Marketing Director at Elynker" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Contact Information</label>
+                            <input type="tel" id="cardPhone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent mb-3" placeholder="Phone number" required>
+                            <input type="email" id="cardEmail" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="Email address" required>
+                        </div>
+                        <button type="submit" class="w-full bg-indigo-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-indigo-700 transition duration-300">
+                            Generate Digital Card
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Digital Catalog Section -->
+    <section id="catalog" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Digital Catalog Showcase</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Browse our sample digital catalog featuring premium products</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Catalog Item 1 -->
+                <div class="catalog-item bg-white rounded-xl overflow-hidden shadow-lg" onclick="viewProduct('Premium Wireless Headphones')">
+                    <div class="relative">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5c2fa80b-28bd-4ee6-ae71-aa4bcc0c778d.png" alt="Premium wireless headphones with noise cancellation feature in black color" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-semibold">
+                            New
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Premium Wireless Headphones</h3>
+                        <p class="text-gray-600 mb-4">Experience superior sound quality with our noise-cancelling wireless headphones.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-indigo-600">$199.99</span>
+                            <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition duration-300" onclick="event.stopPropagation(); addToCart('Premium Wireless Headphones', 199.99)">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Catalog Item 2 -->
+                <div class="catalog-item bg-white rounded-xl overflow-hidden shadow-lg" onclick="viewProduct('Smart Fitness Watch')">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/11854836-847d-4882-8b6d-6a5aab152057.png" alt="Modern smartwatch with fitness tracking and heart rate monitor features" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Smart Fitness Watch</h3>
+                        <p class="text-gray-600 mb-4">Track your health metrics and stay connected with our advanced smartwatch.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-indigo-600">$249.99</span>
+                            <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition duration-300" onclick="event.stopPropagation(); addToCart('Smart Fitness Watch', 249.99)">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Catalog Item 3 -->
+                <div class="catalog-item bg-white rounded-xl overflow-hidden shadow-lg" onclick="viewProduct('Professional Camera Kit')">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d25535ec-ea0b-43b6-99d2-b3aaa8f8cec5.png" alt="Professional DSLR camera with multiple lenses for photography enthusiasts" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Professional Camera Kit</h3>
+                        <p class="text-gray-600 mb-4">Capture stunning photos with our professional-grade camera and lens package.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-indigo-600">$899.99</span>
+                            <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition duration-300" onclick="event.stopPropagation(); addToCart('Professional Camera Kit', 899.99)">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <button class="bg-white border-2 border-indigo-600 text-indigo-600 px-8 py-3 rounded-full font-semibold hover:bg-indigo-50 transition duration-300" onclick="viewFullCatalog()">
+                    View Full Catalog
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Engagement Section -->
+    <section id="contact" class="py-20 bg-gradient-to-r from-indigo-600 to-purple-700 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Connect With Us</h2>
+                <p class="text-xl max-w-3xl mx-auto">Get in touch with our team for personalized assistance and support</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6">Start a Conversation</h3>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 chat-container" id="chatMessages">
+                        <div class="message received mb-4">
+                            <div class="bg-white/20 rounded-lg p-4 max-w-xs">
+                                <p>Hello! How can we help you today?</p>
+                                <span class="text-xs text-white/70 block mt-1">Elynker Support • Just now</span>
+                            </div>
+                        </div>
+                        <div class="message sent mb-4 ml-auto" style="max-width: 300px;">
+                            <div class="bg-white rounded-lg p-4 text-gray-800">
+                                <p>I'm interested in your digital business card services</p>
+                                <span class="text-xs text-gray-600 block mt-1">You • Just now</span>
+                            </div>
+                        </div>
+                        <div class="message received">
+                            <div class="bg-white/20 rounded-lg p-4 max-w-xs">
+                                <p>Great! Our digital cards offer QR code sharing, analytics, and customizable templates. Would you like me to show you some examples?</p>
+                                <span class="text-xs text-white/70 block mt-1">Elynker Support • Just now</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex">
+                        <input type="text" id="chatInput" placeholder="Type your message..." class="flex-1 bg-white/20 border border-white/30 rounded-l-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-white">
+                        <button class="bg-white text-indigo-600 px-6 py-3 rounded-r-lg font-semibold hover:bg-gray-100 transition duration-300" onclick="sendChatMessage()">
+                            Send
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6">Contact Information</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Address</h4>
+                                <p class="text-white/80">704 7th floor, JB NAGAR, Andheri (E), Mumbai.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Phone</h4>
+                                <p class="text-white/80">+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Email</h4>
+                                <p class="text-white/80">support@elynker.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8">
+                        <h4 class="font-semibold mb-4">Business Hours</h4>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span>Monday - Friday</span>
+                                <span>10:00 AM - 7:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Saturday</span>
+                                <span>10:00 AM - 4:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Sunday</span>
+                                <span>Closed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 space-y-3">
+                        <button class="w-full bg-white text-indigo-600 py-3 rounded-lg font-semibold hover:bg-gray-100 transition duration-300" onclick="requestCallback()">
+                            <i class="fas fa-phone mr-2"></i>Request Callback
+                        </button>
+                        <button class="w-full bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition duration-300 flex items-center justify-center">
+        <i class="fab fa-whatsapp mr-2"></i>
+        <a href="https://wa.me/9967264781" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+      </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 cursor-pointer" onclick="scrollToTop()">Elynker</h3>
+                    <p class="text-gray-400 mb-6">Transforming digital presence with innovative solutions for businesses worldwide.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-indigo-600 transition duration-300" onclick="openSocial('facebook')">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-indigo-600 transition duration-300" onclick="openSocial('twitter')">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-indigo-600 transition duration-300" onclick="openSocial('linkedin')">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://www.instagram.com/elynker_growth/" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-indigo-600 transition duration-300" onclick="openSocial('instagram')">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300" onclick="scrollToService('Digital Business Cards')">Digital Business Cards</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300" onclick="scrollToService('Digital Catalogs')">Digital Catalogs</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300" onclick="scrollToService('Website Development')">Website Development</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300" onclick="scrollToService('Chat Engagement')">Chat Engagement</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300" onclick="showAbout()">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300" onclick="showCareers()">Careers</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300" onclick="showBlog()">Blog</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300" onclick="scrollToSection('contact')">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Subscribe to get updates and latest news</p>
+                    <div class="flex">
+                        <input type="email" id="newsletterEmail" placeholder="Your email" class="flex-1 bg-gray-800 border border-gray-700 rounded-l-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button class="bg-indigo-600 px-4 py-2 rounded-r-lg hover:bg-indigo-700 transition duration-300" onclick="subscribeNewsletter()">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Elynker. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Navigation and Scrolling
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function scrollToService(serviceName) {
+            scrollToSection('services');
+            setTimeout(() => {
+                alert(`Showing details for ${serviceName}`);
+            }, 500);
+        }
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = this.getAttribute('href').substring(1);
+                scrollToSection(target);
+            });
+        });
+
+        // Service Selection
+        function selectService(serviceName) {
+            alert(`You selected: ${serviceName}\nThis would show detailed information about this service.`);
+        }
+
+        // Business Card Functions
+        let cardFlipped = false;
+        function flipCard() {
+            const cardInner = document.querySelector('.card-inner');
+            cardFlipped = !cardFlipped;
+            cardInner.style.transform = cardFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)';
+        }
+
+        function generateDigitalCard() {
+            const name = document.getElementById('cardName').value;
+            const title = document.getElementById('cardTitle').value;
+            const phone = document.getElementById('cardPhone').value;
+            const email = document.getElementById('cardEmail').value;
+            
+            if (name && title && phone && email) {
+                alert(`Digital card generated for:\n${name}\n${title}\nPhone: ${phone}\nEmail: ${email}\n\nYour digital business card is ready!`);
+            } else {
+                alert('Please fill in all fields to generate your digital card.');
+            }
+        }
+
+        function callNumber(number) {
+            alert(`Calling ${number}...\nIn a real app, this would initiate a phone call.`);
+        }
+
+        function emailContact(email) {
+            alert(`Opening email to ${email}...\nIn a real app, this would open your email client.`);
+        }
+
+        function shareBusinessCard() {
+            alert('Sharing business card...\nOptions: Copy link, QR code, or share via social media.');
+        }
+
+        // Catalog Functions
+        function viewProduct(productName) {
+            alert(`Viewing product: ${productName}\nThis would show detailed product information.`);
+        }
+
+        function addToCart(productName, price) {
+            alert(`Added to cart: ${productName} - $${price}\nYour cart has been updated.`);
+        }
+
+        function viewFullCatalog() {
+            alert('Opening full catalog...\nThis would show all available products.');
+        }
+
+        // Chat Functions
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                const chatContainer = document.getElementById('chatMessages');
+                
+                // User message
+                const userMessage = document.createElement('div');
+                userMessage.className = 'message sent mb-4 ml-auto';
+                userMessage.style.maxWidth = '300px';
+                userMessage.innerHTML = `
+                    <div class="bg-white rounded-lg p-4 text-gray-800">
+                        <p>${message}</p>
+                        <span class="text-xs text-gray-600 block mt-1">You • Just now</span>
+                    </div>
+                `;
+                chatContainer.appendChild(userMessage);
+                
+                input.value = '';
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+                
+                // Simulate response after delay
+                setTimeout(() => {
+                    const botMessage = document.createElement('div');
+                    botMessage.className = 'message received';
+                    botMessage.innerHTML = `
+                        <div class="bg-white/20 rounded-lg p-4 max-w-xs">
+                            <p>Thank you for your message! Our team will get back to you shortly. Is there anything specific you'd like to know about our services?</p>
+                            <span class="text-xs text-white/70 block mt-1">Elynker Support • Just now</span>
+                        </div>
+                    `;
+                    chatContainer.appendChild(botMessage);
+                    chatContainer.scrollTop = chatContainer.scrollHeight;
+                }, 1000);
+            }
+        }
+
+        // Contact Functions
+        function requestCallback() {
+            const phone = prompt('Please enter your phone number for callback:');
+            if (phone) {
+                alert(`Callback requested! We'll call you at ${phone} within 30 minutes.`);
+            }
+        }
+
+        function openWhatsApp() {
+            alert('Opening WhatsApp chat...\nIn a real app, this would open WhatsApp with our business number.');
+        }
+
+        // Social Media Functions
+        function openSocial(platform) {
+            const platforms = {
+                facebook: 'Facebook',
+                twitter: 'Twitter',
+                linkedin: 'LinkedIn',
+                instagram: 'Instagram'
+            };
+            alert(`Opening our ${platforms[platform]} page...\nIn a real app, this would redirect to our social media profile.`);
+        }
+
+        // Modal Functions
+        function showRegisterModal() {
+            alert('Registration modal opened!\nThis would show a registration form with email, password, and business details.');
+        }
+
+        function showDemoVideo() {
+            alert('Demo video player opened!\nThis would show a video demonstration of Elynker services.');
+        }
+
+        function showAbout() {
+            alert('About Us page opened!\nThis would show company information, mission, and team details.');
+        }
+
+        function showCareers() {
+            alert('Careers page opened!\nThis would show current job openings and application forms.');
+        }
+
+        function showBlog() {
+            alert('Blog page opened!\nThis would show our latest articles and insights.');
+        }
+
+        // Newsletter Subscription
+        function subscribeNewsletter() {
+            const email = document.getElementById('newsletterEmail').value;
+            if (email && email.includes('@')) {
+                alert(`Thank you for subscribing to our newsletter with: ${email}`);
+                document.getElementById('newsletterEmail').value = '';
+            } else {
+                alert('Please enter a valid email address.');
+            }
+        }
+
+        // Enter key for chat
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendChatMessage();
+            }
+        });
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.service-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
